@@ -28,19 +28,45 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown("""
+st.html("""
 <style>
 
 /* ===== GLOBAL THEME ===== */
+
+/* ===== GLOBAL PROFESSIONAL THEME ===== */
+
 .stApp {
-    background: #080D19;
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(20, 184, 166, 0.08),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #070D18 0%,
+            #0B1424 55%,
+            #0A1928 100%
+        );
     color: #E5EAF3;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .block-container {
-    max-width: 1600px;
-    padding: 1.8rem 2.5rem 3rem 2.5rem;
+    max-width: 1700px;
+    padding: 2rem 2.8rem 3.5rem 2.8rem;
 }
+
+/* Main content spacing */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1.5rem;
+}
+
+/* Smooth page appearance */
+[data-testid="stAppViewContainer"] {
+    background: transparent;
+}
+
 
 /* ===== SIDEBAR ===== */
 [data-testid="stSidebar"] {
@@ -253,7 +279,21 @@ hr {
     border-color: #263D52;
     margin: 18px 0;
 }
+/* ===== SIDEBAR NAVIGATION POLISH ===== */
 
+[data-testid="stSidebar"] a[href^="#"] {
+    display: flex !important;
+    align-items: center;
+    min-height: 42px;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stSidebar"] a[href^="#"]:focus {
+    outline: 2px solid #5EEAD4;
+    outline-offset: 2px;
+}
 
 .main-header {
     background:
@@ -495,7 +535,7 @@ section[data-testid="stSidebar"] a[href^="#"] {
     }
 }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 # --------------------------------------------------
 # LOAD FINAL FAULTLENS MODEL
@@ -1037,8 +1077,7 @@ def calculate_evaluation(confusion_counts):
 # --------------------------------------------------
 # 5. PROFESSIONAL FAULTLENS HEADER
 # --------------------------------------------------
-
-st.markdown("""
+st.html("""
 <div class="main-header">
 
     <div class="header-top">
@@ -1051,22 +1090,38 @@ st.markdown("""
             OFFLINE ANALYSIS MODE
         </span>
     </div>
-
-    <h1>🛡️ FaultLens</h1>
-
-    <p class="header-subtitle">
-        AI-Powered Network Intrusion Detection System
-    </p>
-    <p style="
-    color: #5EEAD4;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin: 8px 0 12px 0;
-">
-    CICIDS2017 DATASET • RANDOM FOREST • SHAP EXPLAINABILITY
-</p>
-
+    <div style="padding: 18px 0 8px 0;">
+        <h1 style="
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin: 0;
+        ">
+            🛡️ FaultLens
+        </h1>
+        <p style="
+            color: #CBD5E1;
+            font-size: 19px;
+            font-weight: 600;
+            margin: 8px 0 14px 0;
+        ">
+            AI-Powered Network Intrusion Detection System
+        </p>
+    </div>
+    <div style="
+        display: inline-block;
+        padding: 8px 13px;
+        border: 1px solid rgba(94, 234, 212, 0.25);
+        border-radius: 8px;
+        background: rgba(20, 184, 166, 0.07);
+        color: #5EEAD4;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        margin-bottom: 14px;
+    ">
+        CICIDS2017 DATASET  •  RANDOM FOREST  •  SHAP EXPLAINABILITY
+    </div>
     <p class="header-description">
         Analyze network traffic, identify suspicious activities,
         classify potential attacks, evaluate detection performance,
@@ -1081,9 +1136,10 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.divider()
+
 
 
 # --------------------------------------------------
@@ -1091,7 +1147,7 @@ st.divider()
 # --------------------------------------------------
 
 
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     padding: 22px 12px;
     background: linear-gradient(135deg, #102B40, #0B1728);
@@ -1117,7 +1173,7 @@ st.sidebar.markdown("""
         SECURITY ANALYTICS PLATFORM
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 st.sidebar.divider()
@@ -1126,7 +1182,7 @@ st.sidebar.divider()
 st.sidebar.markdown("### 🖥️ System Status")
 
 if MODEL_LOADED:
-    st.sidebar.markdown("""
+    st.sidebar.html("""
     <div style="
         background: rgba(34,197,94,0.08);
         border: 1px solid #166534;
@@ -1138,10 +1194,10 @@ if MODEL_LOADED:
     ">
         🟢 RANDOM FOREST MODEL LOADED
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 else:
-    st.sidebar.markdown("""
+    st.sidebar.html("""
     <div style="
         background: rgba(239,68,68,0.08);
         border: 1px solid #7F1D1D;
@@ -1153,12 +1209,12 @@ else:
     ">
         🔴 MODEL LOADING FAILED
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.sidebar.error(MODEL_ERROR)
 
 # MODEL INFORMATION
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     color: #5EEAD4;
     font-size: 12px;
@@ -1168,9 +1224,9 @@ st.sidebar.markdown("""
 ">
     ⚙️ MODEL INFORMATION
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     background: linear-gradient(135deg, #142A40, #102033);
     border: 1px solid #263D52;
@@ -1199,10 +1255,10 @@ st.sidebar.markdown("""
         Random Forest Classifier
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 if MODEL_LOADED:
-    st.sidebar.markdown(f"""
+    st.sidebar.html(f"""
 <div style="
     background: linear-gradient(135deg, #142A40, #102033);
     border: 1px solid #263D52;
@@ -1239,12 +1295,12 @@ if MODEL_LOADED:
         Configured attack classification threshold
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.sidebar.divider()
 
 # ANALYSIS MODULES
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     display: flex;
     align-items: center;
@@ -1260,7 +1316,7 @@ st.sidebar.markdown("""
     <span style="font-size:15px;">📊</span>
     ANALYSIS MODULES
 </div>
-""", unsafe_allow_html=True)
+""")
 
 navigation_modules = [
     ("01", "Dataset Selection", "dataset-selection"),
@@ -1282,7 +1338,7 @@ navigation_modules = [
 ]
 
 for number, title, anchor in navigation_modules:
-    st.sidebar.markdown(
+    st.sidebar.html(
         f"""
         <a href="#{anchor}" style="
             display:block;
@@ -1299,15 +1355,14 @@ for number, title, anchor in navigation_modules:
         ">
             {number} &nbsp; {title}
         </a>
-        """,
-        unsafe_allow_html=True
+        """
     )
 
 
 st.sidebar.divider()
 
 # ANALYSIS MODE
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     display: flex;
     align-items: center;
@@ -1354,9 +1409,9 @@ st.sidebar.markdown("""
         Live network monitoring is not currently supported.
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.sidebar.markdown("""
+st.sidebar.html("""
 <div style="
     text-align: center;
     padding: 20px 10px 12px 10px;
@@ -1399,7 +1454,7 @@ st.sidebar.markdown("""
         border-radius: 2px;
     "></div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 
@@ -1407,17 +1462,15 @@ st.sidebar.markdown("""
 # 7. DATASET SELECTION
 # --------------------------------------------------
 
-st.markdown(
-    '<div id="dataset-selection"></div>',
-    unsafe_allow_html=True
-)
-st.markdown("""
+st.html('<div id="dataset-selection"></div>')
+
+st.html("""
 <div class="section-heading">
     <div class="section-number">00 / DATA SOURCE</div>
     <h2>Dataset Selection</h2>
     <p>Select and verify the CICIDS2017 network traffic dataset before analysis.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 DATASET_PATH = (
     BASE_DIR
@@ -1435,7 +1488,7 @@ if not DATASET_PATH.exists():
     st.stop()
 
 
-st.markdown("""
+st.html("""
 <div style="
     display:flex;
     align-items:center;
@@ -1462,9 +1515,9 @@ st.markdown("""
         ">CICIDS2017 dataset successfully located.</p>
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.markdown(f"""
+st.html(f"""
 <div style="
     background:linear-gradient(135deg, #142A40, #102033);
     border:1px solid #263D52;
@@ -1489,7 +1542,7 @@ st.markdown(f"""
         word-break:break-word;
     ">📄 {DATASET_PATH.name}</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 if st.button(
     "🛡️  Load CICIDS2017 Dataset",
@@ -1507,7 +1560,7 @@ if st.button(
 
 if "dataset_path" not in st.session_state:
 
-    st.markdown("""
+    st.html("""
 <div style="
     background:rgba(96,165,250,0.07);
     border:1px solid #294766;
@@ -1533,7 +1586,7 @@ if "dataset_path" not in st.session_state:
         the dataset and continue with network traffic analysis.
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     st.stop()
 
@@ -1544,7 +1597,7 @@ dataset_path = Path(
 
 if not dataset_path.exists():
 
-    st.markdown("""
+    st.html("""
     <div style="
         background:rgba(239,68,68,0.08);
         border:1px solid #7F1D1D;
@@ -1569,7 +1622,7 @@ if not dataset_path.exists():
             Please verify the dataset location.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.stop()
 
@@ -1577,17 +1630,16 @@ if not dataset_path.exists():
 # --------------------------------------------------
 # 8. DATASET PREVIEW
 # --------------------------------------------------
-st.markdown(
-    '<div id="dataset-preview"></div>',
-    unsafe_allow_html=True
+st.html(
+    '<div id="dataset-preview"></div>'
 )
-st.markdown("""
+st.html("""
 <div class="section-heading">
     <div class="section-number">00 / DATA INSPECTION</div>
     <h2>Dataset Preview</h2>
     <p>Inspect the dataset structure, column names and target label before model analysis.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 try:
 
@@ -1605,12 +1657,12 @@ try:
         width="stretch"
     )
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>01</span>
     <h3>Dataset Column Information</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     st.write(preview_df.columns.tolist())
 
@@ -1620,21 +1672,21 @@ try:
         if col.lower() == "label"
     ]
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>02</span>
     <h3>Target Label Verification</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     st.write(label_columns)
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>03</span>
     <h3>Network Traffic Data Preview</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 except Exception as e:
     st.error(f"Unable to read CSV preview: {e}")
@@ -1645,35 +1697,34 @@ except Exception as e:
 # 9. INTRUSION DETECTION
 # --------------------------------------------------
 
-st.markdown(
-    '<div id="intrusion-detection"></div>',
-    unsafe_allow_html=True
+st.html(
+    '<div id="intrusion-detection"></div>'
 )
 
-st.markdown("""
+st.html("""
 <div class="section-heading">
     <div class="section-number">00 / THREAT DETECTION ENGINE</div>
     <h2>Intrusion Detection</h2>
     <p>Analyze network traffic using the trained Random Forest model to identify potential malicious activity.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.markdown("""
+st.html("""
 <div class="subsection-heading">
     <span>01</span>
     <h3>Detection Engine Initialization</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 if "detection_complete" not in st.session_state:
     st.session_state["detection_complete"] = False
 
-st.markdown("""
+st.html("""
 <div class="subsection-heading">
     <span>02</span>
     <h3>Network Traffic Processing Status</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 progress_bar = st.progress(0)
 
@@ -1927,17 +1978,25 @@ if start_detection:
 
             result_chunk["Severity"] = severity
 
+            
             remaining_preview = 100 - preview_count
 
             if remaining_preview > 0:
 
-                preview_part = result_chunk.head(
+                attack_preview = result_chunk[
+                    result_chunk["Predicted Label"] != "BENIGN"
+                ]
+
+                preview_part = attack_preview.head(
                     remaining_preview
                 ).copy()
 
-                preview_results.append(preview_part)
+                if not preview_part.empty:
 
-                preview_count += len(preview_part)
+                    preview_results.append(preview_part)
+
+                    preview_count += len(preview_part)
+
 
             # --------------------------------------
             # 9.11 SAVE RESULTS
@@ -2075,6 +2134,7 @@ if start_detection:
         # 9.18 RESULTS PREVIEW
         # ------------------------------------------
 
+        
         preview_results_df = (
             pd.concat(
                 preview_results,
@@ -2083,6 +2143,13 @@ if start_detection:
             if preview_results
             else pd.DataFrame()
         )
+
+        # Keep only the first 100 detected attack records
+        if not preview_results_df.empty:
+            preview_results_df = preview_results_df[
+                preview_results_df["Predicted Label"] != "BENIGN"
+            ].head(100)
+
 
         # ------------------------------------------
         # 9.19 EVALUATION
@@ -2096,12 +2163,12 @@ if start_detection:
         # DISPLAY EVALUATION CONFUSION COUNTS
         # ------------------------------------------
 
-        st.markdown("""
+        st.html("""
 <div class="subsection-heading">
     <span>03</span>
     <h3>Evaluation Confusion Counts</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
         confusion_display = [
             {
@@ -2179,7 +2246,7 @@ if start_detection:
 
         progress_bar.progress(1.0)
 
-        status_text.markdown(f"""
+        status_text.html(f"""
 <div style="
     background:rgba(34,197,94,0.08);
     border:1px solid #166534;
@@ -2203,7 +2270,7 @@ if start_detection:
         Successfully processed {total_records:,} network traffic records.
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     except Exception as e:
 
@@ -2255,29 +2322,28 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="network-security-overview"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="network-security-overview"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">01 / SECURITY MONITORING</div>
     <h2>Network Security Overview</h2>
     <p>Monitor analyzed traffic, detected threats and benign network activity.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     predicted_attack_rate = (
         total_attacks / total_records * 100
         if total_records > 0 else 0
     )
 
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>01</span>
         <h3>Security Monitoring Summary</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
    
     col1, col2, col3, col4 = st.columns(4)
@@ -2298,7 +2364,7 @@ if st.session_state.get("detection_complete", False):
                 f"{value:,}" if isinstance(value, int) else value
             )
 
-            st.markdown(f"""
+            st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -2323,7 +2389,7 @@ if st.session_state.get("detection_complete", False):
                     margin: 12px 0 0 0;
                 ">{display_value}</h2>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
     st.caption(
@@ -2338,17 +2404,16 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="prediction-distribution"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="prediction-distribution"></div>'
 )
-    st.markdown("""
+    st.html("""
     <div class="section-heading">
         <div class="section-number">02 / TRAFFIC INTELLIGENCE</div>
         <h2>Prediction Distribution</h2>
         <p>Analyze how network traffic records are classified across predicted attack categories.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
     prediction_series = pd.Series(
         prediction_counts,
         dtype="int64"
@@ -2381,25 +2446,25 @@ if st.session_state.get("detection_complete", False):
 
     if not prediction_series.empty:
 
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>01</span>
             <h3>Classified Traffic Breakdown</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         col1, col2 = st.columns(2)
 
         with col1:
 
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>02</span>
                 <h3>Attack Classification Count</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
-            fig, ax = plt.subplots(figsize=(8, 5))
+            fig, ax = plt.subplots(figsize=(8, 5.5), dpi=120)
 
             fig.patch.set_facecolor("#101D30")
             ax.set_facecolor("#101D30")
@@ -2451,9 +2516,10 @@ if st.session_state.get("detection_complete", False):
 
             ax.grid(
                 axis="y",
-                linestyle="--",
-                color="#64748B",
-                alpha=0.25
+                linestyle=":",
+                linewidth=0.8,
+                color="#94A3B8",
+                alpha=0.22
             )
 
             ax.set_axisbelow(True)
@@ -2477,14 +2543,14 @@ if st.session_state.get("detection_complete", False):
 
         with col2:
 
-            st.markdown("""
+            st.html("""
                 <div class="subsection-heading">
                     <span>03</span>
                     <h3>Traffic Classification Percentage</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
-            fig, ax = plt.subplots(figsize=(7, 5))
+            fig, ax = plt.subplots(figsize=(7, 5.5), dpi=120)
 
             fig.patch.set_facecolor("#101D30")
             ax.set_facecolor("#101D30")
@@ -2523,7 +2589,7 @@ if st.session_state.get("detection_complete", False):
             st.pyplot(fig)
             plt.close(fig)
 
-        st.markdown(f"""
+        st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -2558,10 +2624,10 @@ if st.session_state.get("detection_complete", False):
                     Network traffic records classified by the model
                 </p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
     else:
-        st.markdown("""
+        st.html(f"""
     <div style="
         background:rgba(251,191,36,0.07);
         border:1px solid #854D0E;
@@ -2587,7 +2653,7 @@ if st.session_state.get("detection_complete", False):
             detection first.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     
     # ------------------------------------------
@@ -2595,19 +2661,18 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="attack-severity-analysis"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="attack-severity-analysis"></div>'
 )
-    st.markdown("""
+    st.html("""
     <div class="section-heading">
         <div class="section-number">03 / THREAT ASSESSMENT</div>
         <h2>Attack Severity Analysis</h2>
         <p>Examine the distribution of detected attacks across different severity levels.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-    st.markdown("""
+    st.html("""
     <div style="
         background: linear-gradient(145deg, #172A40, #102033);
         border: 1px solid #594A2B;
@@ -2639,7 +2704,7 @@ if st.session_state.get("detection_complete", False):
             real-world attack impact.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     low_count = severity_counts.get("LOW", 0)
     medium_count = severity_counts.get("MEDIUM", 0)
@@ -2649,12 +2714,12 @@ if st.session_state.get("detection_complete", False):
 
     
     # SEVERITY KPI CARDS
-    st.markdown("""
+    st.html("""
         <div class="subsection-heading">
             <span>00</span>
             <h3>Severity Level Summary</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
     col1, col2, col3, col4 = st.columns(4)
 
     severity_cards = [
@@ -2669,7 +2734,7 @@ if st.session_state.get("detection_complete", False):
         severity_cards
     ):
         with col:
-            st.markdown(f"""
+            st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -2702,7 +2767,7 @@ if st.session_state.get("detection_complete", False):
                 Classified network records
             </p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
     # SEVERITY DATAFRAME
 
@@ -2733,12 +2798,12 @@ if st.session_state.get("detection_complete", False):
     else:
         severity_df["Percentage"] = 0.0
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>01</span>
     <h3>Severity Distribution</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     st.caption(
         "Record counts and percentages across BENIGN, LOW, "
@@ -2778,12 +2843,12 @@ if st.session_state.get("detection_complete", False):
     )
     # SEVERITY CHART
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>02</span>
     <h3>Attack Severity Visualization</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     fig, ax = plt.subplots(figsize=(11, 5.5))
 
@@ -2868,12 +2933,12 @@ if st.session_state.get("detection_complete", False):
 
     # RISK SUMMARY
 
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>03</span>
         <h3>Security Risk Intelligence</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     col1, col2 = st.columns(2)
 
@@ -2897,7 +2962,7 @@ if st.session_state.get("detection_complete", False):
     risk_summary_cards
 ):
         with col:
-            st.markdown(f"""
+            st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -2929,7 +2994,7 @@ if st.session_state.get("detection_complete", False):
                     {description}
                 </p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
     st.caption(
         "Risk scores represent model-derived confidence, "
@@ -2941,34 +3006,33 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="detection-results"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="detection-results"></div>'
 )
-    st.markdown("""
+    st.html("""
     <div class="section-heading">
         <div class="section-number">04 / DETECTION RESULTS</div>
         <h2>Network Traffic Detection Results</h2>
         <p>Review the outcomes of the network traffic analysis and model classifications.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>00</span>
         <h3>Detection Report Overview</h3>
     </div>
-    """, unsafe_allow_html=True)
-    st.markdown("""
+    """)
+    st.html("""
     <div class="subsection-heading">
         <span>01</span>
         <h3>Analyzed Network Traffic Records</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     if not preview_results.empty:
 
-        st.markdown(f"""
+        st.html(f"""
         <div style="
             background: linear-gradient(145deg, #142A40, #0D1B2D);
             border: 1px solid #263D52;
@@ -2996,7 +3060,7 @@ if st.session_state.get("detection_complete", False):
                 {len(preview_results):,}
             </h2>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         detection_display = preview_results.style.set_properties(**{
             "background-color": "#142A40",
@@ -3030,7 +3094,7 @@ if st.session_state.get("detection_complete", False):
         )
 
     else:
-        st.markdown("""
+        st.html("""
 <div style="
     background: rgba(251,191,36,0.07);
     border: 1px solid rgba(251,191,36,0.30);
@@ -3045,20 +3109,20 @@ if st.session_state.get("detection_complete", False):
         Run the intrusion detection process to generate network traffic results.
     </p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     # ------------------------------------------
     # 7.1 DOWNLOAD RESULTS
     # ------------------------------------------
 
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>02</span>
         <h3>Export Detection Reports</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-    st.markdown("""
+    st.html("""
     <p style="
         color:#94A3B8;
         font-size:13px;
@@ -3069,7 +3133,7 @@ if st.session_state.get("detection_complete", False):
         or export misclassified records for further investigation
         and model performance review.
     </p>
-    """, unsafe_allow_html=True)
+    """)
 
     incorrect_count = st.session_state.get(
         "incorrect_count", 0
@@ -3126,17 +3190,16 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="model-evaluation"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="model-evaluation"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">05 / MODEL PERFORMANCE</div>
     <h2>Model Evaluation</h2>
     <p>Evaluate the intrusion detection model using classification metrics and a confusion matrix.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     if st.session_state.get("has_labels", False):
 
@@ -3152,11 +3215,11 @@ if st.session_state.get("detection_complete", False):
 
         report_df = evaluation["report"]
 
-        st.markdown("""
+        st.html("""
         <p style="color:#94A3B8; font-size:13px;">
             CLASSIFICATION PERFORMANCE METRICS
         </p>
-        """, unsafe_allow_html=True)
+        """)
 
                 # PERFORMANCE KPI CARDS
 
@@ -3174,7 +3237,7 @@ if st.session_state.get("detection_complete", False):
             performance_cards
         ):
             with col:
-                st.markdown(f"""
+                st.html(f"""
                 <div style="
                     background: linear-gradient(145deg, #142A40, #0D1B2D);
                     border: 1px solid #263D52;
@@ -3199,16 +3262,16 @@ if st.session_state.get("detection_complete", False):
                         margin: 12px 0 0 0;
                     ">{value}</h2>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
         # CONFUSION MATRIX
 
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>01</span>
             <h3>Confusion Matrix Analysis</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         fig, ax = plt.subplots(
             figsize=(max(7, len(labels) * 1.3), 6)
@@ -3290,12 +3353,12 @@ if st.session_state.get("detection_complete", False):
 
         # CLASSIFICATION REPORT
 
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>02</span>
             <h3>Detailed Classification Performance</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         report_display = report_df.style.format(precision=4).set_properties(**{
             "background-color": "#142A40",
@@ -3327,7 +3390,7 @@ if st.session_state.get("detection_complete", False):
             hide_index=True
         )
 
-        st.markdown("""
+        st.html("""
         <div style="
             background:#10243A;
             border:1px solid #24566A;
@@ -3356,7 +3419,7 @@ if st.session_state.get("detection_complete", False):
                 an independent holdout test set.
             </p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
     else:
 
@@ -3372,24 +3435,23 @@ if st.session_state.get("detection_complete", False):
     # --------------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="false-positive-negative"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="false-positive-negative"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">06 / DETECTION ACCURACY</div>
     <h2>False Positive / False Negative Analysis</h2>
     <p>Examine correct and incorrect model predictions to understand detection reliability.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Detection Accuracy Overview</h3>
 </div>
-""", unsafe_allow_html=True)
+""")
 
     if (
         st.session_state.get("detection_complete", False)
@@ -3481,12 +3543,12 @@ if st.session_state.get("detection_complete", False):
 
                 # CONFUSION SUMMARY
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>01</span>
                     <h3>Prediction Outcome Summary</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 c1, c2, c3, c4 = st.columns(4)
 
@@ -3502,7 +3564,7 @@ if st.session_state.get("detection_complete", False):
                     error_summary_cards
                 ):
                     with col:
-                        st.markdown(f"""
+                        st.html(f"""
                         <div style="
                             background: linear-gradient(145deg, #142A40, #0D1B2D);
                             border: 1px solid #263D52;
@@ -3527,7 +3589,7 @@ if st.session_state.get("detection_complete", False):
                                 margin: 12px 0 0 0;
                             ">{count:,}</h2>
                         </div>
-                        """, unsafe_allow_html=True)
+                        """)
 
                 # ERROR RATE CALCULATION
 
@@ -3543,12 +3605,12 @@ if st.session_state.get("detection_complete", False):
 
                 # ERROR RATE CARDS
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>02</span>
                     <h3>False Detection Rate Analysis</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 c1, c2 = st.columns(2)
 
@@ -3562,7 +3624,7 @@ if st.session_state.get("detection_complete", False):
                     error_rate_cards
                 ):
                     with col:
-                        st.markdown(f"""
+                        st.html(f"""
                         <div style="
                             background: linear-gradient(145deg, #142A40, #0D1B2D);
                             border: 1px solid #263D52;
@@ -3587,16 +3649,16 @@ if st.session_state.get("detection_complete", False):
                                 margin: 12px 0 0 0;
                             ">{value}</h2>
                         </div>
-                        """, unsafe_allow_html=True)
+                        """)
 
                 # ERROR COMPARISON CHART
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>03</span>
                     <h3>Error Comparison</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 fig, ax = plt.subplots(figsize=(10, 4.5))
 
@@ -3676,12 +3738,12 @@ if st.session_state.get("detection_complete", False):
 
                 # FALSE POSITIVE RECORDS
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>04</span>
                     <h3>Benign Traffic Misclassified as Attacks</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 st.caption(
                     "Actual BENIGN traffic incorrectly classified as an attack."
@@ -3698,12 +3760,12 @@ if st.session_state.get("detection_complete", False):
 
                 # FALSE NEGATIVE RECORDS
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>05</span>
                     <h3>Attacks Misclassified as Benign Traffic</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 st.caption(
                     "Actual attack traffic incorrectly classified as BENIGN."
@@ -3734,19 +3796,18 @@ if st.session_state.get("detection_complete", False):
     # --------------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="classification-errors"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="classification-errors"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">07 / CLASSIFICATION ANALYSIS</div>
     <h2>Attack Classification Errors</h2>
     <p>Identify cases where the model confuses attack categories or misses malicious network activity.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-    st.markdown("""
+    st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Classification Analysis Overview</h3>
@@ -3761,7 +3822,7 @@ if st.session_state.get("detection_complete", False):
     but predicts the wrong attack category, or misses an attack
     by classifying it as benign.
 </p>
-""", unsafe_allow_html=True)
+""")
 
     if (
         st.session_state.get("detection_complete", False)
@@ -3866,12 +3927,12 @@ if st.session_state.get("detection_complete", False):
 
                        # Classification KPI Overview
 
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>01</span>
                 <h3>Attack Classification Summary</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
             c1, c2, c3, c4 = st.columns(4)
 
@@ -3887,7 +3948,7 @@ if st.session_state.get("detection_complete", False):
                 classification_cards
             ):
                 with col:
-                    st.markdown(f"""
+                    st.html(f"""
                     <div style="
                         background: linear-gradient(145deg, #142A40, #0D1B2D);
                         border: 1px solid #263D52;
@@ -3912,20 +3973,20 @@ if st.session_state.get("detection_complete", False):
                             margin: 12px 0 0 0;
                         ">{count:,}</h2>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
             st.divider()
 
             # Exact Classification Accuracy
 
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>02</span>
                 <h3>Exact Attack Classification Accuracy</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
-            st.markdown(f"""
+            st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -3949,7 +4010,7 @@ if st.session_state.get("detection_complete", False):
                     margin: 10px 0 0 0;
                 ">{attack_type_accuracy:.4f}%</h2>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
             st.progress(
                 min(max(attack_type_accuracy / 100, 0.0), 1.0)
@@ -3965,12 +4026,12 @@ if st.session_state.get("detection_complete", False):
             if attack_type_errors:
 
                 st.divider()
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>03</span>
                     <h3>Most Common Attack Classification Errors</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
                 error_df = pd.DataFrame(
                     [
                         {
@@ -4056,12 +4117,12 @@ if st.session_state.get("detection_complete", False):
                 plt.close(fig)
 
                 # Full Error Summary
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>04</span>
                     <h3>Detailed Classification Error Records</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 error_display = error_df.style.set_properties(**{
                     "background-color": "#142A40",
@@ -4094,12 +4155,12 @@ if st.session_state.get("detection_complete", False):
                 )
 
                 # Incorrect Prediction Samples
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>05</span>
                     <h3>Incorrect Attack Classification Samples</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
                 st.caption(
                     "Showing up to 10 sample records where malicious "
                     "traffic was assigned the wrong attack category."
@@ -4126,14 +4187,14 @@ if st.session_state.get("detection_complete", False):
 
             # Missed Attack Analysis
             st.divider()
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>06</span>
                 <h3>Missed Attack Analysis</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
-            st.markdown(f"""
+            st.html(f"""
             <div style="
                 background: linear-gradient(145deg, #142A40, #0D1B2D);
                 border: 1px solid #263D52;
@@ -4157,7 +4218,7 @@ if st.session_state.get("detection_complete", False):
                     margin: 12px 0 0 0;
                 ">{missed_attacks:,}</h2>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
             st.caption(
                 "These are actual malicious records that FaultLens "
@@ -4185,18 +4246,17 @@ if st.session_state.get("detection_complete", False):
     # --------------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="risk-analysis"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="risk-analysis"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">08 / SECURITY RISK INTELLIGENCE</div>
     <h2>Risk Analysis</h2>
     <p>Analyze detected threats using prediction confidence, attack categories and project-defined risk levels.</p>
 </div>
-""", unsafe_allow_html=True)
-    st.markdown("""
+""")
+    st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Risk Intelligence Overview</h3>
@@ -4211,7 +4271,7 @@ if st.session_state.get("detection_complete", False):
     severity levels and attack categories. Risk scores represent
     model confidence, not verified real-world impact.
 </p>
-""", unsafe_allow_html=True)
+""")
 
     if (
         st.session_state.get("detection_complete", False)
@@ -4345,12 +4405,12 @@ if st.session_state.get("detection_complete", False):
                 if total_detected > 0 else 0
             )
 
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>01</span>
                 <h3>Overall Risk Summary</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
             c1, c2, c3 = st.columns(3)
 
@@ -4365,7 +4425,7 @@ if st.session_state.get("detection_complete", False):
                 risk_summary_cards
             ):
                 with col:
-                    st.markdown(f"""
+                    st.html(f"""
                     <div style="
                         background: linear-gradient(145deg, #142A40, #0D1B2D);
                         border: 1px solid #263D52;
@@ -4390,7 +4450,7 @@ if st.session_state.get("detection_complete", False):
                             margin: 12px 0 0 0;
                         ">{value}</h2>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
             if total_detected == 0:
 
@@ -4398,12 +4458,12 @@ if st.session_state.get("detection_complete", False):
 
             else:
 
-                st.markdown("""
+                st.html("""
                     <div class="subsection-heading">
                         <span>02</span>
                         <h3>Risk Score Distribution</h3>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
                 risk_df = pd.DataFrame(
                     list(risk_ranges.items()),
@@ -4414,12 +4474,12 @@ if st.session_state.get("detection_complete", False):
                     risk_df.set_index("Risk Level")
                 )
 
-                st.markdown("""
+                st.html("""
                     <div class="subsection-heading">
                         <span>03</span>
                         <h3>Severity Distribution</h3>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
                 if severity_counts:
 
@@ -4442,12 +4502,12 @@ if st.session_state.get("detection_complete", False):
                 else:
                     st.info("Severity column is not available.")
 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>04</span>
                     <h3>Most Frequently Detected Attack Types</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 attack_df = pd.DataFrame(
                     list(attack_counts.items()),
@@ -4467,12 +4527,12 @@ if st.session_state.get("detection_complete", False):
                     attack_df.head(10).set_index("Attack Type")
                 )
 
-                st.markdown("""
+                st.html("""
                     <div class="subsection-heading">
                         <span>05</span>
                         <h3>Security Insights and Recommendations</h3>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
                 st.write(
                     f"- Total detected attacks: {total_detected:,}"
@@ -4522,19 +4582,18 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="feature-importance"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="feature-importance"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">09 / MODEL INTERPRETABILITY</div>
     <h2>Global Feature Importance</h2>
     <p>Understand which network traffic features contribute most to the model's predictions.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
     
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>00</span>
         <h3>Feature Importance Overview</h3>
@@ -4549,7 +4608,7 @@ if st.session_state.get("detection_complete", False):
         greatest influence on the Random Forest model's decisions.
         Feature importance indicates model influence, not causation.
     </p>
-    """, unsafe_allow_html=True)
+    """)
 
     try:
 
@@ -4585,12 +4644,12 @@ if st.session_state.get("detection_complete", False):
                 ascending=False
             )
         )
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>01</span>
             <h3>Top 20 Feature Importance Records</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         st.dataframe(
             feature_importance_df.head(20),
@@ -4674,24 +4733,24 @@ if st.session_state.get("detection_complete", False):
     # ------------------------------------------
 
     st.divider()
-    st.markdown(
-    '<div id="faultlens-summary"></div>',
-    unsafe_allow_html=True
+    st.html(
+    '<div id="faultlens-summary"></div>'
 )
-    st.markdown("""
+    st.html("""
 <div class="section-heading">
     <div class="section-number">10 / SYSTEM SUMMARY</div>
     <h2>FaultLens Summary</h2>
     <p>Review the overall intrusion detection results, model performance and security insights.</p>
 </div>
-""", unsafe_allow_html=True)
-    st.markdown("""
+""")
+    st.html("""
     <div class="subsection-heading">
         <span>01</span>
         <h3>System Performance Summary</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
+   
     summary_cards = [
         ("TOTAL RECORDS ANALYZED", f"{total_records:,}", "#60A5FA"),
         ("DETECTED ATTACKS", f"{total_attacks:,}", "#F87171"),
@@ -4701,50 +4760,72 @@ if st.session_state.get("detection_complete", False):
     ]
 
     card_rows = [
-        st.columns(3),
-        st.columns(2)
+        st.columns(3, gap="medium"),
+        st.columns(2, gap="medium")
     ]
 
-    
     card_index = 0
 
     for row in card_rows:
         for col in row:
             if card_index < len(summary_cards):
+
                 label, value, color = summary_cards[card_index]
 
                 with col:
-                    st.markdown(f"""
+                    st.html(f"""
                     <div style="
-                        background:linear-gradient(145deg,#142A40,#0D1B2D);
-                        border:1px solid #263D52;
-                        border-top:3px solid {color};
-                        border-radius:12px;
-                        padding:20px 14px;
-                        min-height:115px;
-                        box-shadow:0 5px 18px rgba(0,0,0,0.20);
+                        background: linear-gradient(
+                            145deg,
+                            #172B42,
+                            #0B192B
+                        );
+                        border: 1px solid #29435C;
+                        border-top: 4px solid {color};
+                        border-radius: 14px;
+                        padding: 23px 20px;
+                        min-height: 135px;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+                        transition: transform 0.2s ease;
                     ">
                         <p style="
-                            color:#94A3B8;
-                            font-size:11px;
-                            font-weight:700;
-                            letter-spacing:0.6px;
-                            margin:0;
-                        ">{label}</p>
+                            color: #A7B6C8;
+                            font-size: 11px;
+                            font-weight: 700;
+                            letter-spacing: 1px;
+                            margin: 0 0 15px 0;
+                        ">
+                            {label}
+                        </p>
+
                         <h2 style="
-                            color:{color};
-                            font-size:25px;
-                            font-weight:800;
-                            margin:12px 0 0 0;
-                        ">{value}</h2>
+                            color: {color};
+                            font-size: 29px;
+                            font-weight: 800;
+                            margin: 0;
+                            line-height: 1.2;
+                        ">
+                            {value}
+                        </h2>
+
+                        <div style="
+                            width: 35px;
+                            height: 3px;
+                            background: {color};
+                            border-radius: 5px;
+                            margin-top: 14px;
+                            opacity: 0.65;
+                        ">
+                        </div>
                     </div>
-                    """, unsafe_allow_html=True)
+                    """)
 
                 card_index += 1
 
 
+
     
-    st.markdown(f"""
+    st.html(f"""
     <div style="
         background:linear-gradient(145deg,#12352F,#102A2A);
         border:1px solid #226354;
@@ -4768,13 +4849,13 @@ if st.session_state.get("detection_complete", False):
             Successfully processed {total_records:,} network traffic records.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     # ------------------------------------------
     # DOWNLOAD DETECTION RESULTS
     # ------------------------------------------
 
-    st.markdown("### Download Detection Results")
+    st.html("### Download Detection Results")
 
     if RESULTS_PATH.exists():
         st.download_button(
@@ -4799,19 +4880,18 @@ else:
 # --------------------------------------------------
 
 st.divider()
-st.markdown(
-    '<div id="global-shap"></div>',
-    unsafe_allow_html=True
+st.html(
+    '<div id="global-shap"></div>'
 )
-st.markdown("""
+st.html("""
 <div class="section-heading">
     <div class="section-number">11 / EXPLAINABLE AI</div>
     <h2>SHAP Explanation</h2>
     <p>Understand how network traffic features influence the model's predictions.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.markdown("""
+st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Explainable AI Overview</h3>
@@ -4826,7 +4906,7 @@ st.markdown("""
     network traffic features contribute to a model's output.
     It helps interpret predictions but does not establish causation.
 </p>
-""", unsafe_allow_html=True)
+""")
 
 
 shap_sample = st.session_state.get("shap_sample")
@@ -4840,7 +4920,7 @@ if shap_sample is None:
 else:
 
     # SHAP Sample Status
-    st.markdown(f"""
+    st.html(f"""
     <div style="
         background:linear-gradient(145deg,#12352F,#102A2A);
         border:1px solid #226354;
@@ -4856,19 +4936,19 @@ else:
             {len(shap_sample):,} records
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     # Select the class for SHAP explanation
     available_classes = list(
     rf_model.classes_
     )
 
-    st.markdown("""
+    st.html("""
     <div class="subsection-heading">
         <span>01</span>
         <h3>Prediction Class Selection</h3>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     selected_class_choice = st.selectbox(
         "Choose an attack or benign class to explain",
@@ -4880,21 +4960,7 @@ else:
         "Generate SHAP Explanation",
         width="stretch"
     ):
-        st.write(
-        "Saved SHAP class counts:",
-        st.session_state.get("shap_class_counts", {})
-    )
-
-        st.write(
-            "SHAP sample rows:",
-            len(shap_sample)
-    )
-
-        st.write(
-            "SHAP sample preview:",
-            shap_sample.head()
-    )
-
+        
         try:
             
             import shap
@@ -4968,19 +5034,22 @@ else:
             # 4. PREDICTION DETAILS
 
             
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>02</span>
                 <h3>SHAP Prediction Details</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
             st.write(
                 f"**Selected Predicted Class:** {selected_class}"
             )
 
-            metric1, metric2, metric3 = st.columns(3)
+            metric1, metric2, metric3 = st.columns(
+                3,
+                gap="large"
+            )
 
             metric1.metric(
                 "Records Explained",
@@ -5089,15 +5158,15 @@ else:
             # 7. SHAP SUMMARY PLOT
 
             
-            st.markdown(f"""
+            st.html(f"""
                 <div class="subsection-heading">
                     <span>03</span>
                     <h3>SHAP Feature Contribution - {selected_class}</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
 
-            st.markdown("""
+            st.html("""
             Each point represents a record. Features are ranked by
             their average absolute SHAP impact. Positive and negative
             SHAP values indicate the direction of influence on the
@@ -5115,7 +5184,8 @@ else:
 
             shap_fig = plt.gcf()
 
-            shap_fig.set_size_inches(12, 7)
+            shap_fig.set_size_inches(13, 7.5)
+            shap_fig.set_dpi(120)
             shap_fig.patch.set_facecolor("#111827")
 
             for axis in shap_fig.axes:
@@ -5163,25 +5233,42 @@ else:
                 ascending=False
             )
 
-            
-            st.markdown("""
+
+            st.html("""
             <div class="subsection-heading">
                 <span>04</span>
                 <h3>Top 15 Influential Features</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
-            st.markdown("""
+            st.html("""
             Features with higher mean absolute SHAP values have
             greater average influence on the selected class output.
             """)
 
+            
             st.dataframe(
                 contribution_df.head(15).round(6),
                 width="stretch",
-                hide_index=True
+                hide_index=True,
+                height=450,
+                column_config={
+                    "Feature": st.column_config.TextColumn(
+                        "NETWORK FEATURE",
+                        width="large"
+                    ),
+                    "Mean SHAP Value": st.column_config.NumberColumn(
+                        "MEAN SHAP VALUE",
+                        format="%.6f"
+                    ),
+                    "Mean Absolute Impact": st.column_config.NumberColumn(
+                        "MEAN ABSOLUTE IMPACT",
+                        format="%.6f"
+                    )
+                }
             )
+
 
             st.caption(
                 "Mean SHAP Value shows the average direction of "
@@ -5190,7 +5277,7 @@ else:
             )
 
             
-            st.markdown("""
+            st.html("""
             <div style="
                 background:linear-gradient(145deg,#12352F,#102A2A);
                 border:1px solid #226354;
@@ -5216,7 +5303,7 @@ else:
                     Feature contributions have been successfully generated.
                 </p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
         except Exception as e:
@@ -5234,21 +5321,20 @@ else:
 # --------------------------------------------------
 
 st.divider()
-st.markdown(
-    '<div id="individual-traffic"></div>',
-    unsafe_allow_html=True
+st.html(
+    '<div id="individual-traffic"></div>'
 )
 
-st.markdown("""
+st.html("""
 <div class="section-heading">
     <div class="section-number">12 / TRAFFIC INVESTIGATION</div>
     <h2>Individual Traffic Analysis</h2>
     <p>Inspect individual network traffic records and examine their predicted classifications.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
-st.markdown("""
+st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Traffic Investigation Overview</h3>
@@ -5263,7 +5349,7 @@ st.markdown("""
     results to inspect its predicted class, risk score, severity
     and individual feature values.
 </p>
-""", unsafe_allow_html=True)
+""")
 
 
 # --------------------------------------------------
@@ -5372,25 +5458,38 @@ else:
             # --------------------------------------------------
 
             
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>01</span>
                 <h3>Network Traffic Record Selection</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
-            record_number = st.number_input(
-                "Enter Record Number",
-                min_value=1,
-                max_value=int(total_records_available),
-                value=1,
-                step=1
+            
+            selector_col, info_col = st.columns(
+                [1, 1],
+                gap="large"
             )
 
-            st.caption(
-                f"Total available records: {total_records_available:,}"
-            )
+            with selector_col:
+
+                record_number = st.number_input(
+                    "Select Network Traffic Record",
+                    min_value=1,
+                    max_value=int(total_records_available),
+                    value=1,
+                    step=1,
+                    help="Enter the record number you want to investigate."
+                )
+
+            with info_col:
+
+                st.metric(
+                    "Total Records Available",
+                    f"{total_records_available:,}"
+                )
+
 
             # --------------------------------------------------
             # 6. LOAD SELECTED RECORD
@@ -5471,15 +5570,17 @@ else:
                 # --------------------------------------------------
 
                 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>02</span>
                     <h3>Individual Prediction Summary</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
-
-                col1, col2, col3 = st.columns(3)
+                col1, col2, col3 = st.columns(
+                    3,
+                    gap="large"
+                )
 
                 with col1:
 
@@ -5554,26 +5655,39 @@ else:
                 })
 
                 
-                st.markdown("""
+                st.html("""
                 <div class="subsection-heading">
                     <span>03</span>
                     <h3>Network Traffic Feature Inspection</h3>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
 
+                
                 st.dataframe(
                     record_details,
                     width="stretch",
-                    hide_index=True
+                    hide_index=True,
+                    height=450,
+                    column_config={
+                        "Feature": st.column_config.TextColumn(
+                            "NETWORK FEATURE",
+                            width="medium"
+                        ),
+                        "Value": st.column_config.TextColumn(
+                            "FEATURE VALUE",
+                            width="large"
+                        )
+                    }
                 )
+
 
                 # --------------------------------------------------
                 # 10. SUCCESS MESSAGE
                 # --------------------------------------------------
 
                 
-        st.markdown(f"""
+        st.html(f"""
         <div style="
             background:linear-gradient(145deg,#12352F,#102A2A);
             border:1px solid #226354;
@@ -5600,7 +5714,7 @@ else:
                 Record {int(record_number):,}
             </p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
     except Exception as e:
@@ -5617,21 +5731,19 @@ else:
 # --------------------------------------------------
 
 st.divider()
-st.markdown(
-    '<div id="individual-shap"></div>',
-    unsafe_allow_html=True
+st.html(
+    '<div id="individual-shap"></div>'
 )
 
-st.markdown("""
+st.html("""
 <div class="section-heading">
     <div class="section-number">13 / LOCAL EXPLAINABLE AI</div>
     <h2>Individual Record SHAP Explanation</h2>
     <p>Explore how individual network traffic features influence a specific prediction.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-
-st.markdown("""
+st.html("""
 <div class="subsection-heading">
     <span>00</span>
     <h3>Individual Explainability Overview</h3>
@@ -5646,7 +5758,7 @@ st.markdown("""
     record as BENIGN or a potential attack using individual
     feature-level SHAP explanations.
 </p>
-""", unsafe_allow_html=True)
+""")
 
 
 # --------------------------------------------------
@@ -5800,12 +5912,12 @@ else:
         # --------------------------------------------------
 
         
-        st.markdown(f"""
+        st.html(f"""
         <div class="subsection-heading">
             <span>01</span>
             <h3>Investigating Record #{selected_number:,}</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
         with st.spinner(
@@ -5923,12 +6035,12 @@ else:
         # --------------------------------------------------
 
         
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>02</span>
             <h3>Individual Prediction Summary</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
         col1, col2, col3 = st.columns(3)
@@ -5952,12 +6064,12 @@ else:
             )
 
         
-            st.markdown("""
+            st.html("""
             <div class="subsection-heading">
                 <span>03</span>
                 <h3>Security Interpretation</h3>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 
         if predicted_class == "BENIGN":
@@ -6102,12 +6214,12 @@ else:
         # --------------------------------------------------
 
         
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>05</span>
             <h3>Top 15 Influential Features</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
         st.caption(
@@ -6164,12 +6276,12 @@ else:
         # --------------------------------------------------
 
         
-        st.markdown("""
+        st.html("""
         <div class="subsection-heading">
             <span>06</span>
             <h3>Individual Feature Contribution Details</h3>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
         st.dataframe(
@@ -6186,7 +6298,7 @@ else:
         )
 
         
-        st.markdown("""
+        st.html("""
         <div style="
             background:linear-gradient(145deg,#12352F,#102A2A);
             border:1px solid #226354;
@@ -6212,7 +6324,7 @@ else:
                 The selected network traffic record has been successfully explained.
             </p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
     except Exception as e:
