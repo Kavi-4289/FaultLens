@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+Faultlens/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Datasets
+data/
+
+# Generated outputs
+outputs/*.csv
+notebooks/*.csv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Unused old model files
+models/faultlens_feature_columns.pkl
+models/faultlens_random_forest.pkl
