@@ -139,3 +139,9 @@ GitHub: [Kavi-4289](https://github.com/Kavi-4289)
 ## 📄 License
 
 A license has not yet been specified for this repository.
+
+---
+
+## 📸 Dashboard Preview
+
+![FaultLens Dashboard](assets/dashboard_overview.png)
